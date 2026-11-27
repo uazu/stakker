@@ -4,6 +4,14 @@ This project follows Rust semantic versioning.
 
 <!-- see keepachangelog.com for format ideas -->
 
+## 0.2.17 (2026-11-27)
+
+### Added
+
+- `Cx::is_terminating` to test whether `fail!` or `stop!` (or
+  equivalent) have been called
+
+
 ## 0.2.16 (2026-07-13)
 
 - Allow trailing comma in more places in the macros.  This is required

@@ -12,7 +12,9 @@ test_fn!(
         struct Test;
         impl Test {
             fn init_stop_1(cx: CX![]) -> Option<Self> {
+                assert!(!cx.is_terminating());
                 cx.stop();
+                assert!(cx.is_terminating());
                 None
             }
             fn init_stop_2(cx: CX![]) -> Option<Self> {
@@ -21,14 +23,17 @@ test_fn!(
             }
             fn init_fail(cx: CX![]) -> Option<Self> {
                 cx.fail(Box::new(StringError("TEST fail".into())));
+                assert!(cx.is_terminating());
                 None
             }
             fn init_fail_str(cx: CX![]) -> Option<Self> {
                 cx.fail_str("TEST fail_str");
+                assert!(cx.is_terminating());
                 None
             }
             fn init_fail_string(cx: CX![]) -> Option<Self> {
                 cx.fail_string("TEST fail_string");
+                assert!(cx.is_terminating());
                 None
             }
             fn init_fail_macro_1(cx: CX![]) -> Option<Self> {
@@ -47,19 +52,24 @@ test_fn!(
                 Some(Self)
             }
             fn do_stop_1(&mut self, cx: CX![]) {
+                assert!(!cx.is_terminating());
                 cx.stop();
+                assert!(cx.is_terminating());
             }
             fn do_stop_2(&mut self, cx: CX![]) {
                 stop!(cx);
             }
             fn do_fail(&mut self, cx: CX![]) {
                 cx.fail(Box::new(StringError("TEST fail".into())));
+                assert!(cx.is_terminating());
             }
             fn do_fail_str(&mut self, cx: CX![]) {
                 cx.fail_str("TEST fail_str");
+                assert!(cx.is_terminating());
             }
             fn do_fail_string(&mut self, cx: CX![]) {
                 cx.fail_string("TEST fail_string");
+                assert!(cx.is_terminating());
             }
             fn do_fail_macro_1(&mut self, cx: CX![]) {
                 fail!(cx, Box::new(StringError("TEST fail macro 1".into())));

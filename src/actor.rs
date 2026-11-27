@@ -679,6 +679,21 @@ impl<'a, A> Cx<'a, A> {
         }
     }
 
+    /// Test whether this actor is terminating.  This returns `true`
+    /// when a call has been made to `fail!` or `stop!` (or
+    /// equivalent) which means that the actor will terminate when the
+    /// current actor call finishes.
+    ///
+    /// An example use is when actor failure occurs in a deeply nested
+    /// call and the outer calls need to abandon further processing
+    /// and return early.  It may be more convenient to check for
+    /// failure using this method instead of passing back and checking
+    /// a "failed" flag.
+    #[inline]
+    pub fn is_terminating(&self) -> bool {
+        self.die.is_some()
+    }
+
     /// Borrow two [`Share2`] instances mutably at the same time.
     /// This will panic if they are the same instance.
     ///
